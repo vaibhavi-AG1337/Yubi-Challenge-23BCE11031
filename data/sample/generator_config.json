@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "n_issuers": 300,
+  "extra_bonds_per_issuer": 4.5,
+  "n_days": 260,
+  "start_date": "2025-11-03",
+  "intensity_median": 0.03,
+  "intensity_sigma": 1.3,
+  "noise_df": 0.0,
+  "bad_print_prob": 0.005,
+  "nonlinear": false,
+  "stress": false,
+  "stress_sector": "NBFC",
+  "stress_day_frac": 0.8
+}

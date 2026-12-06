@@ -1,0 +1,51 @@
+{
+  "worlds": 80,
+  "wall_s": 50.08943088725209,
+  "env": {
+    "python": "3.12.16",
+    "platform": "Linux-5.15.0-1063-nvidia-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "cpu_count": 30,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "omp_num_threads": "1"
+  },
+  "scaling": {
+    "x1": {
+      "bonds": 1619,
+      "trades": 20587,
+      "train_rows": 9772,
+      "generate_s": 0.46450620517134666,
+      "total_valuation_s": 8.419701140373945,
+      "panel_s": 0.42749953642487526,
+      "features_train_s": 0.017880700528621674,
+      "model_fit_s": 6.8915408328175545,
+      "calibrate_s": 0.02460820972919464,
+      "predict_s": 1.009765900671482
+    },
+    "micro": {
+      "price_from_yield_per_s": 1351076.0954147861,
+      "ytm_solves_per_s": 369630.5470917309,
+      "ytm_roundtrip_max_abs_err": 5.134781488891349e-16,
+      "single_quote_latency_ms": {
+        "50": 8.158022537827492,
+        "95": 8.509130403399467,
+        "99": 9.358572810888285
+      },
+      "batch_quote_per_s": 31545.286505675787
+    },
+    "x10": {
+      "bonds": 16478,
+      "trades": 236305,
+      "train_rows": 111023,
+      "generate_s": 4.610911533236504,
+      "total_valuation_s": 49.230195578187704,
+      "panel_s": 4.4013001173734665,
+      "features_train_s": 0.255230400711298,
+      "model_fit_s": 34.174777671694756,
+      "calibrate_s": 0.14934974536299706,
+      "predict_s": 9.610871247947216
+    }
+  }
+}

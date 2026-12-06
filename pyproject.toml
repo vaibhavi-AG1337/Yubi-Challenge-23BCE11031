@@ -1,0 +1,49 @@
+[project]
+name = "illiquid"
+version = "1.0.0"
+description = "Valuation engine for illiquid fixed-income instruments with distribution-free (conformal) confidence intervals"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Exact pins: the lockfile (uv.lock) additionally pins every transitive dependency by hash.
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+]
+
+[project.scripts]
+illiquid = "illiquid.cli:main"
+
+[build-system]
+requires = ["uv_build==0.13.13"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.28",
+    "pytest==9.2.0",
+    "pytest-xdist==3.8.0",
+]
+lint = [
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: multi-seed statistical tests (deselect with -m 'not slow')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM", "RUF"]
+ignore = ["E741", "RUF001", "RUF002", "RUF003"]

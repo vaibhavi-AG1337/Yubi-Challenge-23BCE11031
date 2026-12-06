@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv (pinned)
+        run: pip install uv==0.13.13
+      - name: Sync from lockfile
+        run: uv sync --frozen --group lint
+      - name: Lint
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+      - name: Tests
+        run: uv run pytest -q -n auto
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: One-command run (build + end-to-end demo), timed against the 3-minute budget
+        run: |
+          start=$(date +%s)
+          make run
+          elapsed=$(( $(date +%s) - start ))
+          echo "make run took ${elapsed}s"
+          test -s out/report.html && test -s out/predictions.csv && test -s out/metrics.json
+          test "$elapsed" -lt 180
+      - name: Test suite inside the container
+        run: docker run --rm --entrypoint pytest yubi-illiquid -q -n 4
